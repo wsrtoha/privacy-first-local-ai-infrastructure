@@ -218,7 +218,7 @@ def demo_limitations():
               any(CANARY in t for t in lab.adapter.seen_texts), True, limitation=True)
     with Lab() as lab:
         lab.adapter.mode = "slow"
-        check("L-4", "the deadline is checked after return: a slow adapter is not cancelled, only discarded",
+        check("L-4", "the deadline is checked after return: a slow adapter is not canceled, only discarded",
               run(lab, "req-fixture-public", "derive_status") + [lab.adapter.calls], ["HOLD", "LOCAL_DEADLINE", 1],
               limitation=True)
     with Lab() as lab:

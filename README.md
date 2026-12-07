@@ -2,11 +2,11 @@
 
 A small, offline lab for one question: **when text must be processed with AI help, how do you keep the raw text local and let only a minimal, typed result leave – and prove that nothing else did?**
 
-A request carries text and a purpose. A trusted label (from a separate store, never from the request) and a few marker rules decide its class: PUBLIC, INTERNAL, RESTRICTED or UNKNOWN. A simulated local adapter processes the text and may answer only with two enum values. For one purpose and the two lowest classes, a fixed four-field projection (category, priority, schema version, an event id minted inside the boundary) may go to a simulated external sink, after an egress gate re-reads the policy and re-validates the exact bytes. Everything else stays local or stops. The audit ledger records enums, never text.
+A request carries text and a purpose. A trusted label (from a separate store, never from the request) and a few marker rules decide its class: PUBLIC, INTERNAL, RESTRICTED or UNKNOWN. A simulated local adapter processes the text and may answer only with two enum values. For one purpose and the two lowest classes, a fixed four-field projection may go to a simulated external sink: category, priority, schema version and an event id minted inside the boundary. Before it leaves, an egress gate re-reads the policy and re-validates the exact bytes. Everything else stays local or stops. The audit ledger records enums, never text.
 
 It runs on the Python 3.11+ standard library and SQLite. No network, no subprocess, no real model, no real service.
 
-> **Scope and maturity.** This is a synthetic lab, not a product, a deployment or a data-loss-prevention system. The local model and the external service are in-process fakes; labels are synthetic fixtures; no real text or provider is involved. The typed projection is a one-way bridge, not encryption or anonymization: the enum values themselves say something about the input. Python-level guards are not an operating-system sandbox. The design is informed by the author's personal automation system, but no code, configuration or data from it is included, and no result here is a measurement of it.
+> **Scope and maturity.** This is a synthetic lab, not a product, a deployment or a data-loss-prevention system. The local model and the external service are in-process fakes, and the labels are synthetic fixtures. No real text or provider is involved. The typed projection is a one-way bridge, not encryption or anonymization: the enum values themselves say something about the input. Python-level guards are not an operating-system sandbox. The design is informed by the author's personal automation system, but no code, configuration or data from it is included, and no result here is a measurement of it.
 
 ## Architecture
 
@@ -46,7 +46,7 @@ Source: [`architecture/components.mmd`](architecture/components.mmd).
 |---|---|---|
 | Parse | `request.py`, `strictjson.py` | One JSON object, at most 8192 bytes, text at most 4096 UTF-8 bytes, exactly four keys. Duplicate keys, unknown keys, NaN, wrong types, invalid UTF-8 and deep nesting are refused with a fixed code; input is never echoed. There is no field for a destination, provider, route, label or override. |
 | Policy | `policy.py` | Immutable snapshot, default deny, with a built-in ceiling: RESTRICTED and UNKNOWN can never be routed out and `summarize_local` can never emit. A policy file can only remove permissions. Disabled, stale or unreadable policy means HOLD. |
-| De-duplicate | `boundary.py`, `ledger.py` | A request id may be used once. The same id with the same content returns DUPLICATE; with different content, HOLD. After a restart the content cannot be compared, so a reused id is HOLD. |
+| De-duplicate | `boundary.py`, `ledger.py` | A request id may be used once. The same id with the same content returns DUPLICATE; with different content, HOLD. After a restart the content can no longer be compared, so a reused id is HOLD. |
 | Classify | `classify.py` | Trusted label from a separate store; conflicting or missing labels mean HOLD. Fixed marker rules can only raise the level. UNKNOWN means HOLD before any processing. |
 | Process locally | `adapters.py`, `projection.py` | The local adapter's answer must be exactly `{category, priority}` with known enum values. Failures, malformed answers and a missed simulated deadline mean HOLD. |
 | Egress gate | `boundary.py` | Immediately before sending: policy re-read and compared by content digest, route re-checked, exact projection bytes re-validated. Any difference means HOLD with no sink call. |
@@ -63,7 +63,7 @@ python3 tests/privacy_scan.py --self-test && python3 tests/privacy_scan.py
 
 ## Validation evidence
 
-The candidate passes 45 tests (21 acceptance cases A01-A21, 8 unit tests and 16 regression tests from review) and 28 demonstration checks (23 PASS, 5 documented LIMITATION, 0 FINDING, 0 FAIL) on CPython 3.11, 3.12 and 3.13, including a run as an unprivileged user without network. Each case asserts both the decision and the absence of effects: local adapter calls, sink calls, exact outbound bytes, ledger rows and files on disk, scanned for a synthetic canary. A second AI provider reviews the exact archive before any release. See [docs/test-coverage.md](docs/test-coverage.md).
+The candidate passes 45 tests (21 acceptance cases A01-A21, 8 unit tests and 16 regression tests from review) and 28 demonstration checks (23 PASS, 5 documented LIMITATION, 0 FINDING, 0 FAIL). Both run on CPython 3.11, 3.12 and 3.13, including a run as an unprivileged user without network. Each case asserts the decision and the absence of unwanted effects. It checks local adapter calls, sink calls, exact outbound bytes, ledger rows and files on disk, which are scanned for a synthetic canary. A second AI provider reviews the exact archive before any release. See [docs/test-coverage.md](docs/test-coverage.md).
 
 ## What it does not do
 

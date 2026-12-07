@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Secret-scan gate: detect-secrets over the repository, checked against a narrow reviewed baseline.
 
-Two separately labelled modes:
+Two separately labeled modes:
   default      detect-secrets 1.5.0 with its default filters (12 heuristic and allowlist filters), compared with
                tests/credential_baseline.json.
   --unfiltered the same scan with every default filter disabled (DEFAULT_FILTERS, checked against the installed

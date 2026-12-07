@@ -723,7 +723,7 @@
     1
    ],
    "outcome": "LIMITATION",
-   "title": "the deadline is checked after return: a slow adapter is not cancelled, only discarded"
+   "title": "the deadline is checked after return: a slow adapter is not canceled, only discarded"
   },
   {
    "expected": true,

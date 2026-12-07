@@ -419,7 +419,7 @@ class TestAcceptance(Base):
         self.assertEqual((a.decision.value, b.decision.value, cats), ("EMITTED", "EMITTED", ["REVIEW", "GENERAL"]))
         # L-3 raw text is in process memory and reaches the trusted local adapter
         self.assertTrue(lab.adapter is not None)
-        # L-4 the deadline is checked after return: a slow adapter is not cancelled, only its answer discarded
+        # L-4 the deadline is checked after return: a slow adapter is not canceled, only its answer discarded
         lab = self.mk()
         lab.adapter.mode = "slow"
         r = lab.boundary.process(request("req-fixture-public", "derive_status", "x"))

@@ -2,10 +2,10 @@
 
 ## Counts (v0.1.2)
 
-- **45 tests** in `tests/test_privlab.py`: the 21 acceptance cases A01-A21 of the specification, 8 unit tests and 16 review regression tests (11 from the v0.1.0 review, each failing on v0.1.0; 5 from the v0.1.1 review, 4 failing on v0.1.1 and 1 positive control that real negative evidence from the same sink still settles NOT_SENT).
+- **45 tests** in `tests/test_privlab.py`: the 21 acceptance cases A01-A21 of the specification, 8 unit tests and 16 review regression tests. Of the regression tests, 11 come from the v0.1.0 review and each fails on v0.1.0. The other 5 come from the v0.1.1 review: 4 fail on v0.1.1, and 1 is a positive control showing that real negative evidence from the same sink still settles NOT_SENT.
 - **28 demonstration checks** in `demo/run_demos.py`: 23 PASS, 5 LIMITATION, 0 FINDING, 0 FAIL. Guarded socket and subprocess attempts: 0.
 
-Every acceptance case asserts the decision and the effects: local adapter calls, sink calls, exact outbound bytes, ledger rows, export and files on disk. Leak checks scan for a synthetic canary in the request text and a synthetic request id, with positive controls proving the scan finds them where they really are (the trusted adapter's input, the local de-duplication table).
+Every acceptance case asserts the decision and the effects: local adapter calls, sink calls, exact outbound bytes, ledger rows, export and files on disk. Leak checks scan for a synthetic canary in the request text and a synthetic request id. Positive controls prove that the scan finds them where they really are: the trusted adapter's input and the local de-duplication table.
 
 | Case | What is asserted | Demonstration |
 |---|---|---|
@@ -31,6 +31,17 @@ Every acceptance case asserts the decision and the effects: local adapter calls,
 | A20 documented limitations | L-1 to L-5 behave as documented | L-1 to L-5 |
 | A21 scanners present | privacy scan; credential gate with default filters and, separately, with all default filters disabled, each against its own reviewed baseline | CI |
 
-Review regressions (`TestReviewRegressions`): F-01 capacity on every write path including reconciliation (D-19); F-02 unresolved effect across retention, restart and crash, same and conflicting id (D-20); R-1 retention exception minimal, capped, ended only by resolution (D-21); R-3 purge leaves only the exception set; F-03 clock below the highest observed time, same and new id, non-finite values, rollback at the gate (D-22); F-04 policy numbers out of range or non-finite (D-23); R-4 bounded test captures; F-05 a recreated sink is not negative evidence, across restart, retention and a conflicting id (D-24); F-06 a confirmed delivery stays a duplicate for a full window from resolution, before, at and after expiry and across a restart (D-21); NOT_SENT duplicates are reported as HOLD/SINK_NOT_SENT.
+Review regressions (`TestReviewRegressions`):
+
+- F-01: capacity on every write path, including reconciliation (D-19).
+- F-02: unresolved effect across retention, restart and crash, with the same and a conflicting id (D-20).
+- R-1: retention exception is minimal, capped and ended only by resolution (D-21).
+- R-3: purge leaves only the exception set.
+- F-03: clock below the highest observed time, with the same and a new id, non-finite values, and rollback at the gate (D-22).
+- F-04: policy numbers out of range or non-finite (D-23).
+- R-4: bounded test captures.
+- F-05: a recreated sink is not negative evidence, across restart, retention and a conflicting id (D-24).
+- F-06: a confirmed delivery stays a duplicate for a full window from resolution, before, at and after expiry and across a restart (D-21).
+- NOT_SENT duplicates are reported as HOLD/SINK_NOT_SENT.
 
 Unit tests: policy ceiling and validation, marker scanning, errors without input echo, store failure at two points, event id source checks, CLI without path options, CLI event ids not repeated across runs, label store values.

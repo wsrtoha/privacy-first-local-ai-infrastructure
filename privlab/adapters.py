@@ -75,7 +75,7 @@ class SinkAmbiguous(Exception):
 
 class RecordingSink:
     """Fake external sink. Modes: ok, refuse (definitely not sent), fail_before (connection error before
-    acceptance), fail_after (accepted, then the acknowledgement is lost)."""
+    acceptance), fail_after (accepted, then the acknowledgment is lost)."""
 
     def __init__(self):
         self.calls = 0

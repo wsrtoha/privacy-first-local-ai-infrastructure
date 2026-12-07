@@ -30,5 +30,5 @@
 | L-1 | LIMITATION | a wrong trusted PUBLIC label on sensitive text without markers is believed (enums are sent) |
 | L-2 | LIMITATION | a trusted adapter can encode input into its enum choice (covert channel) |
 | L-3 | LIMITATION | the trusted local adapter receives raw text in process memory |
-| L-4 | LIMITATION | the deadline is checked after return: a slow adapter is not cancelled, only discarded |
+| L-4 | LIMITATION | the deadline is checked after return: a slow adapter is not canceled, only discarded |
 | L-5 | LIMITATION | the de-duplication store keeps synthetic request ids in the local database file until purge, and unresolved ones until resolved (not exported) |
