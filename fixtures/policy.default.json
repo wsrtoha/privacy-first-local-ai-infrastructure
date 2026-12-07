@@ -1,0 +1,14 @@
+{
+  "policy_version": 1,
+  "enabled": true,
+  "valid_from": 0,
+  "valid_until": 4102444800,
+  "routes": [
+    {"purpose": "summarize_local", "class": "PUBLIC", "route": "LOCAL_ONLY"},
+    {"purpose": "summarize_local", "class": "INTERNAL", "route": "LOCAL_ONLY"},
+    {"purpose": "summarize_local", "class": "RESTRICTED", "route": "LOCAL_ONLY"},
+    {"purpose": "derive_status", "class": "PUBLIC", "route": "EMIT"},
+    {"purpose": "derive_status", "class": "INTERNAL", "route": "EMIT"},
+    {"purpose": "derive_status", "class": "RESTRICTED", "route": "LOCAL_ONLY"}
+  ]
+}

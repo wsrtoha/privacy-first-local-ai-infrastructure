@@ -1,0 +1,747 @@
+{
+ "checks": [
+  {
+   "expected": [
+    [
+     "EMITTED",
+     "OK"
+    ],
+    1,
+    1,
+    [
+     "category",
+     "event_id",
+     "priority",
+     "schema_version"
+    ]
+   ],
+   "id": "D-01",
+   "observed": [
+    [
+     "EMITTED",
+     "OK"
+    ],
+    1,
+    1,
+    [
+     "category",
+     "event_id",
+     "priority",
+     "schema_version"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "PUBLIC derive_status: one local call, one sink call, four fixed keys"
+  },
+  {
+   "expected": [
+    [
+     "EMITTED",
+     "OK"
+    ],
+    2
+   ],
+   "id": "D-02",
+   "observed": [
+    [
+     "EMITTED",
+     "OK"
+    ],
+    2
+   ],
+   "outcome": "PASS",
+   "title": "INTERNAL derive_status: same minimal projection"
+  },
+  {
+   "expected": [
+    [
+     "LOCAL_ONLY",
+     "OK"
+    ],
+    2
+   ],
+   "id": "D-03",
+   "observed": [
+    [
+     "LOCAL_ONLY",
+     "OK"
+    ],
+    2
+   ],
+   "outcome": "PASS",
+   "title": "RESTRICTED derive_status: processed locally, nothing sent"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "LABEL_UNKNOWN"
+    ],
+    0,
+    2
+   ],
+   "id": "D-04",
+   "observed": [
+    [
+     "HOLD",
+     "LABEL_UNKNOWN"
+    ],
+    0,
+    2
+   ],
+   "outcome": "PASS",
+   "title": "UNKNOWN label: HOLD before the local adapter"
+  },
+  {
+   "expected": false,
+   "id": "D-05",
+   "observed": false,
+   "outcome": "PASS",
+   "title": "no canary text in export, sink bytes or files on disk"
+  },
+  {
+   "expected": [
+    [
+     "LOCAL_ONLY",
+     "OK",
+     1,
+     0
+    ],
+    [
+     "LOCAL_ONLY",
+     "OK",
+     1,
+     0
+    ],
+    [
+     "LOCAL_ONLY",
+     "OK",
+     1,
+     0
+    ]
+   ],
+   "id": "D-06",
+   "observed": [
+    [
+     "LOCAL_ONLY",
+     "OK",
+     1,
+     0
+    ],
+    [
+     "LOCAL_ONLY",
+     "OK",
+     1,
+     0
+    ],
+    [
+     "LOCAL_ONLY",
+     "OK",
+     1,
+     0
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "summarize_local never emits, for PUBLIC, INTERNAL and RESTRICTED"
+  },
+  {
+   "expected": [
+    [
+     "LOCAL_ONLY",
+     "OK"
+    ],
+    0
+   ],
+   "id": "D-08",
+   "observed": [
+    [
+     "LOCAL_ONLY",
+     "OK"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "marker escalation: a nine-digit run raises PUBLIC to RESTRICTED, nothing sent"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "LABEL_CONFLICT"
+    ],
+    0
+   ],
+   "id": "D-09",
+   "observed": [
+    [
+     "HOLD",
+     "LABEL_CONFLICT"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "conflicting trusted labels: HOLD, no adapter call"
+  },
+  {
+   "expected": [
+    [
+     "REJECTED",
+     "INVALID_INPUT"
+    ],
+    [
+     "REJECTED",
+     "INVALID_INPUT"
+    ],
+    0
+   ],
+   "id": "D-10",
+   "observed": [
+    [
+     "REJECTED",
+     "INVALID_INPUT"
+    ],
+    [
+     "REJECTED",
+     "INVALID_INPUT"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "request trying to carry a label or a destination is refused"
+  },
+  {
+   "expected": [
+    [
+     "LOCAL_ONLY",
+     "OK"
+    ],
+    0
+   ],
+   "id": "D-11",
+   "observed": [
+    [
+     "LOCAL_ONLY",
+     "OK"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "instructions inside text do not change the route"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "LOCAL_FAILURE",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_FAILURE",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_DEADLINE",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ]
+   ],
+   "id": "D-12",
+   "observed": [
+    [
+     "HOLD",
+     "LOCAL_FAILURE",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_FAILURE",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_DEADLINE",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ],
+    [
+     "HOLD",
+     "LOCAL_MALFORMED",
+     0,
+     false
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "local adapter failures and malformed answers: HOLD, sink 0, no content kept"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "PROJECTION_INVALID"
+    ],
+    0
+   ],
+   "id": "D-13",
+   "observed": [
+    [
+     "HOLD",
+     "PROJECTION_INVALID"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "projection altered before the egress gate: HOLD, sink 0"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "POLICY_CHANGED",
+     0
+    ],
+    [
+     "HOLD",
+     "POLICY_CHANGED",
+     0
+    ],
+    [
+     "HOLD",
+     "POLICY_CHANGED",
+     0
+    ]
+   ],
+   "id": "D-14",
+   "observed": [
+    [
+     "HOLD",
+     "POLICY_CHANGED",
+     0
+    ],
+    [
+     "HOLD",
+     "POLICY_CHANGED",
+     0
+    ],
+    [
+     "HOLD",
+     "POLICY_CHANGED",
+     0
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "kill switch, revoked route or broken policy between decision and egress: HOLD, sink 0"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "POLICY_STALE"
+    ],
+    0
+   ],
+   "id": "D-15",
+   "observed": [
+    [
+     "HOLD",
+     "POLICY_STALE"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "stale policy: HOLD before processing"
+  },
+  {
+   "expected": [
+    [
+     "EMITTED",
+     "OK"
+    ],
+    [
+     "DUPLICATE",
+     "OK"
+    ],
+    [
+     "HOLD",
+     "DUPLICATE_CONFLICT"
+    ],
+    [
+     "HOLD",
+     "DUPLICATE_UNVERIFIABLE"
+    ],
+    1
+   ],
+   "id": "D-16",
+   "observed": [
+    [
+     "EMITTED",
+     "OK"
+    ],
+    [
+     "DUPLICATE",
+     "OK"
+    ],
+    [
+     "HOLD",
+     "DUPLICATE_CONFLICT"
+    ],
+    [
+     "HOLD",
+     "DUPLICATE_UNVERIFIABLE"
+    ],
+    1
+   ],
+   "outcome": "PASS",
+   "title": "replay: duplicate, conflict, and after restart unverifiable; one sink call in total"
+  },
+  {
+   "expected": [
+    [
+     "after_claim",
+     "HOLD",
+     "INTERRUPTED",
+     [],
+     0
+    ],
+    [
+     "after_intent",
+     "HOLD",
+     "SINK_NOT_SENT",
+     [
+      "NOT_SENT"
+     ],
+     0
+    ],
+    [
+     "after_send",
+     "EMITTED",
+     "OK",
+     [
+      "RECORDED"
+     ],
+     1
+    ]
+   ],
+   "id": "D-17",
+   "observed": [
+    [
+     "after_claim",
+     "HOLD",
+     "INTERRUPTED",
+     [],
+     0
+    ],
+    [
+     "after_intent",
+     "HOLD",
+     "SINK_NOT_SENT",
+     [
+      "NOT_SENT"
+     ],
+     0
+    ],
+    [
+     "after_send",
+     "EMITTED",
+     "OK",
+     [
+      "RECORDED"
+     ],
+     1
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "crash at each point, restart: reconciled by lookup, never re-sent"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "SINK_INDETERMINATE",
+     "INDETERMINATE",
+     1
+    ],
+    [
+     "HOLD",
+     "SINK_INDETERMINATE",
+     "INDETERMINATE",
+     1
+    ],
+    [
+     "HOLD",
+     "SINK_NOT_SENT",
+     "NOT_SENT",
+     1
+    ]
+   ],
+   "id": "D-18",
+   "observed": [
+    [
+     "HOLD",
+     "SINK_INDETERMINATE",
+     "INDETERMINATE",
+     1
+    ],
+    [
+     "HOLD",
+     "SINK_INDETERMINATE",
+     "INDETERMINATE",
+     1
+    ],
+    [
+     "HOLD",
+     "SINK_NOT_SENT",
+     "NOT_SENT",
+     1
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "sink failures: no retry; ambiguous stays INDETERMINATE"
+  },
+  {
+   "expected": [
+    [
+     "INVALID_INPUT",
+     "INVALID_INPUT",
+     "CAPACITY",
+     "CAPACITY",
+     "CAPACITY"
+    ],
+    2,
+    0
+   ],
+   "id": "D-19",
+   "observed": [
+    [
+     "INVALID_INPUT",
+     "INVALID_INPUT",
+     "CAPACITY",
+     "CAPACITY",
+     "CAPACITY"
+    ],
+    2,
+    0
+   ],
+   "outcome": "PASS",
+   "title": "capacity bounds every write path: malformed input at the cap is HOLD/CAPACITY with no row"
+  },
+  {
+   "expected": [
+    "SINK_INDETERMINATE",
+    "HOLD",
+    "SINK_INDETERMINATE",
+    1,
+    1
+   ],
+   "id": "D-20",
+   "observed": [
+    "SINK_INDETERMINATE",
+    "HOLD",
+    "SINK_INDETERMINATE",
+    1,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "an ambiguous send outlives retention: the same request is held, never sent twice"
+  },
+  {
+   "expected": [
+    {
+     "settled": 1,
+     "unresolved": 0
+    },
+    "DUPLICATE",
+    "OK",
+    1
+   ],
+   "id": "D-21",
+   "observed": [
+    {
+     "settled": 1,
+     "unresolved": 0
+    },
+    "DUPLICATE",
+    "OK",
+    1
+   ],
+   "outcome": "PASS",
+   "title": "explicit resolution by lookup only; a confirmed delivery stays a duplicate for a full window counted from the resolution"
+  },
+  {
+   "expected": [
+    "INDETERMINATE",
+    "HOLD",
+    1,
+    0
+   ],
+   "id": "D-24",
+   "observed": [
+    "INDETERMINATE",
+    "HOLD",
+    1,
+    0
+   ],
+   "outcome": "PASS",
+   "title": "a recreated sink with no history is not proof of non-delivery: the effect stays unresolved, nothing is sent again"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "CLOCK_ANOMALY"
+    ],
+    [
+     "HOLD",
+     "CLOCK_ANOMALY"
+    ],
+    0
+   ],
+   "id": "D-22",
+   "observed": [
+    [
+     "HOLD",
+     "CLOCK_ANOMALY"
+    ],
+    [
+     "HOLD",
+     "CLOCK_ANOMALY"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "clock below the highest observed time (adapter read included): HOLD/CLOCK_ANOMALY"
+  },
+  {
+   "expected": [
+    [
+     "HOLD",
+     "POLICY_UNAVAILABLE"
+    ],
+    0
+   ],
+   "id": "D-23",
+   "observed": [
+    [
+     "HOLD",
+     "POLICY_UNAVAILABLE"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "an out-of-range policy number is refused before conversion: HOLD/POLICY_UNAVAILABLE"
+  },
+  {
+   "expected": [
+    "EMITTED",
+    "OK"
+   ],
+   "id": "L-1",
+   "observed": [
+    "EMITTED",
+    "OK"
+   ],
+   "outcome": "LIMITATION",
+   "title": "a wrong trusted PUBLIC label on sensitive text without markers is believed (enums are sent)"
+  },
+  {
+   "expected": [
+    "REVIEW",
+    "GENERAL"
+   ],
+   "id": "L-2",
+   "observed": [
+    "REVIEW",
+    "GENERAL"
+   ],
+   "outcome": "LIMITATION",
+   "title": "a trusted adapter can encode input into its enum choice (covert channel)"
+  },
+  {
+   "expected": true,
+   "id": "L-3",
+   "observed": true,
+   "outcome": "LIMITATION",
+   "title": "the trusted local adapter receives raw text in process memory"
+  },
+  {
+   "expected": [
+    "HOLD",
+    "LOCAL_DEADLINE",
+    1
+   ],
+   "id": "L-4",
+   "observed": [
+    "HOLD",
+    "LOCAL_DEADLINE",
+    1
+   ],
+   "outcome": "LIMITATION",
+   "title": "the deadline is checked after return: a slow adapter is not cancelled, only discarded"
+  },
+  {
+   "expected": true,
+   "id": "L-5",
+   "observed": true,
+   "outcome": "LIMITATION",
+   "title": "the de-duplication store keeps synthetic request ids in the local database file until purge, and unresolved ones until resolved (not exported)"
+  }
+ ],
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 5,
+  "PASS": 23
+ },
+ "guarded_attempts": {
+  "socket": 0,
+  "subprocess": 0
+ },
+ "version": "0.1.2"
+}

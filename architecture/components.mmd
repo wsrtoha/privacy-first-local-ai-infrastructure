@@ -1,0 +1,25 @@
+flowchart TD
+  REQ[/"request JSON<br/>(untrusted, bounded)"/] --> V[strict parse<br/>exact keys, size, UTF-8]
+  LBL[("trusted label store<br/>(fixture, not from request)")] --> C
+  V --> C[classify<br/>label + markers only raise]
+  POL[("policy snapshot<br/>default deny, ceiling")] --> R
+  C --> R{route}
+  R -- UNKNOWN / denied --> H[HOLD]
+  R -- LOCAL_ONLY or EMIT --> L[fake local adapter<br/>typed enums only]
+  L -- invalid / failure / deadline --> H
+  L -- LOCAL_ONLY --> LO[LOCAL_ONLY result]
+  L -- EMIT --> P[build projection<br/>4 fixed keys]
+  P --> G{egress gate<br/>policy re-read, route,<br/>exact bytes}
+  G -- fails --> H
+  G -- passes --> I[(INTENT committed)]
+  I --> S[recording fake sink]
+  S --> E[EMITTED / NOT_SENT / INDETERMINATE]
+  V -- invalid --> X[REJECTED]
+  subgraph Ledger [content-free ledger]
+    AUD[(events: enums only)]
+    EFF[(effects: state + projection)]
+    SEEN[(seen: synthetic ids, ephemeral)]
+  end
+  H -.-> AUD
+  LO -.-> AUD
+  E -.-> EFF

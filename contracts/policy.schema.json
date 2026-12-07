@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_version",
+    "enabled",
+    "valid_from",
+    "valid_until",
+    "routes"
+  ],
+  "properties": {
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "valid_from": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740992
+    },
+    "valid_until": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740992
+    },
+    "routes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purpose",
+          "class",
+          "route"
+        ],
+        "properties": {
+          "purpose": {
+            "enum": [
+              "summarize_local",
+              "derive_status"
+            ]
+          },
+          "class": {
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "RESTRICTED"
+            ]
+          },
+          "route": {
+            "enum": [
+              "LOCAL_ONLY",
+              "EMIT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "description": "A route above the built-in ceiling (EMIT for RESTRICTED or for summarize_local, any route for UNKNOWN) is refused at load."
+}

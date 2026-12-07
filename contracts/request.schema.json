@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "request v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "purpose",
+    "text"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{7,63}$"
+    },
+    "purpose": {
+      "enum": [
+        "summarize_local",
+        "derive_status"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "at most 4096 UTF-8 bytes"
+    }
+  },
+  "description": "Whole request at most 8192 bytes. Duplicate keys, NaN/Infinity and invalid UTF-8 are refused."
+}

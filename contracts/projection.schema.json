@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "egress projection v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "event_id",
+    "priority",
+    "schema_version"
+  ],
+  "properties": {
+    "category": {
+      "enum": [
+        "GENERAL",
+        "MAINTENANCE",
+        "REVIEW"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^ev-[0-9a-f]{16}$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    }
+  },
+  "description": "Canonical serialization: sorted keys, no whitespace, ASCII. Nothing else ever leaves the boundary."
+}

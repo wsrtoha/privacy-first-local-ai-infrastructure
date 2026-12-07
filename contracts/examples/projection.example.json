@@ -1,0 +1,6 @@
+{
+  "category": "MAINTENANCE",
+  "event_id": "ev-0123456789abcdef",
+  "priority": "LOW",
+  "schema_version": "1.0"
+}

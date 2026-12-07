@@ -1,0 +1,29 @@
+{
+  "note": "Synthetic trusted labels for the lab. Not authenticated; see docs/known-limitations.md.",
+  "labels": [
+    {
+      "request_id": "req-fixture-public",
+      "label": "PUBLIC"
+    },
+    {
+      "request_id": "req-fixture-internal",
+      "label": "INTERNAL"
+    },
+    {
+      "request_id": "req-fixture-restricted",
+      "label": "RESTRICTED"
+    },
+    {
+      "request_id": "req-fixture-unknown",
+      "label": "UNKNOWN"
+    },
+    {
+      "request_id": "req-fixture-conflict",
+      "label": "PUBLIC"
+    },
+    {
+      "request_id": "req-fixture-conflict",
+      "label": "RESTRICTED"
+    }
+  ]
+}
