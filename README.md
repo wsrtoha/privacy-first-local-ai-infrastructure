@@ -1,5 +1,7 @@
 # Privacy-First Local AI Infrastructure (synthetic lab)
 
+[![ci](https://github.com/wsrtoha/privacy-first-local-ai-infrastructure/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wsrtoha/privacy-first-local-ai-infrastructure/actions/workflows/ci.yml?query=branch%3Amain)
+
 A small, offline lab for one question: **when text must be processed with AI help, how do you keep the raw text local and let only a minimal, typed result leave – and prove that nothing else did?**
 
 A request carries text and a purpose. A trusted label (from a separate store, never from the request) and a few marker rules decide its class: PUBLIC, INTERNAL, RESTRICTED or UNKNOWN. A simulated local adapter processes the text and may answer only with two enum values. For one purpose and the two lowest classes, a fixed four-field projection may go to a simulated external sink: category, priority, schema version and an event id minted inside the boundary. Before it leaves, an egress gate re-reads the policy and re-validates the exact bytes. Everything else stays local or stops. The audit ledger records enums, never text.
@@ -7,6 +9,25 @@ A request carries text and a purpose. A trusted label (from a separate store, ne
 It runs on the Python 3.11+ standard library and SQLite. No network, no subprocess, no real model, no real service.
 
 > **Scope and maturity.** This is a synthetic lab, not a product, a deployment or a data-loss-prevention system. The local model and the external service are in-process fakes, and the labels are synthetic fixtures. No real text or provider is involved. The typed projection is a one-way bridge, not encryption or anonymization: the enum values themselves say something about the input. Python-level guards are not an operating-system sandbox. The design is informed by the author's personal automation system, but no code, configuration or data from it is included, and no result here is a measurement of it.
+
+## Example in action
+
+The demonstrations send synthetic requests through the egress gate and count every adapter call, sink call and stored byte. They run offline:
+
+```
+python3 demo/run_demos.py
+```
+
+Excerpt (rows D-03, D-04, D-14, L-1) from the committed [`demo/results/summary.md`](demo/results/summary.md):
+
+| Id | Outcome | Check |
+|---|---|---|
+| D-03 | PASS | RESTRICTED derive_status: processed locally, nothing sent |
+| D-04 | PASS | UNKNOWN label: HOLD before the local adapter |
+| D-14 | PASS | kill switch, revoked route or broken policy between decision and egress: HOLD, sink 0 |
+| L-1 | LIMITATION | a wrong trusted PUBLIC label on sensitive text without markers is believed (enums are sent) |
+
+Full run: 28 checks, 23 PASS, 5 documented LIMITATION, 0 FINDING, 0 FAIL.
 
 ## Architecture
 
@@ -56,7 +77,7 @@ Source: [`architecture/components.mmd`](architecture/components.mmd).
 
 ```
 python3 -m unittest discover -s tests -v        # acceptance matrix A01-A21 and unit tests
-python3 demo/run_demos.py                       # 22 deterministic checks, writes demo/results/
+python3 demo/run_demos.py                       # 28 deterministic checks, writes demo/results/
 python3 -m privlab decide < request.json        # one decision with the shipped fixtures
 python3 tests/privacy_scan.py --self-test && python3 tests/privacy_scan.py
 ```
